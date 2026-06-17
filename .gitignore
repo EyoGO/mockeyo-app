@@ -1,0 +1,15 @@
+# Frontend
+mockeyo-frontend/node_modules/
+mockeyo-frontend/dist/
+mockeyo-frontend/.env.local
+
+# Root-level IDE files
+mockeyo-frontend.iml
+.idea/
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
