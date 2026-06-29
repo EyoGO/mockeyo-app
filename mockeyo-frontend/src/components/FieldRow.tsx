@@ -39,7 +39,7 @@ function FieldRow({ field, index, onChange, onRemove }: Props) {
         onChange(index, { ...field, options });
     };
 
-    const hasOptions = field.type === "NUMBER" || field.type === "DATE";
+    const hasOptions = field.type === "NUMBER" || field.type === "DATE" || field.type === "LIST";
 
     return (
         <div className="field-row" ref={setNodeRef} style={style}>

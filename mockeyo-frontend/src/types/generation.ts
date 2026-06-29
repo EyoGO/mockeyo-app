@@ -10,15 +10,20 @@ export interface DateOptions {
     format: string;
 }
 
+export interface ListOptions {
+    values: string[];
+}
+
 export type FieldOptions =
     | NumberOptions
     | DateOptions
+    | ListOptions
     | undefined;
 
 export const FIELD_TYPES = [
     "NAME", "EMAIL", "PHONE", "NUMBER", "ADDRESS",
     "UUID", "BOOLEAN", "DATE", "COMPANY", "CITY",
-    "COUNTRY", "USERNAME", "PASSWORD", "URL",
+    "COUNTRY", "USERNAME", "PASSWORD", "URL", "LIST",
     "CURRENCY", "CURRENCY_CODE", "CURRENCY_NUMERIC_CODE", "CURRENCY_SYMBOL",
 ] as const;
 

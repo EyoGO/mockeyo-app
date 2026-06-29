@@ -15,6 +15,7 @@ public enum FieldType {
     USERNAME,
     PASSWORD,
     URL,
+    LIST,
 
     CURRENCY,
     CURRENCY_CODE,

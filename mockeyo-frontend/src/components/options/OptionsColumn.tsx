@@ -1,6 +1,7 @@
-import type { FieldDefinition, FieldOptions, FieldType, NumberOptions, DateOptions } from "../../types/generation";
+import type { FieldDefinition, FieldOptions, FieldType, NumberOptions, DateOptions, ListOptions } from "../../types/generation";
 import NumberOptionsFields from "./NumberOptionsFields";
 import DateOptionsFields from "./DateOptionsFields";
+import ListOptionsFields from "./ListOptionsFields";
 import type { ReactNode } from "react";
 
 type OptionsRenderer = (field: FieldDefinition, onChange: (opts: FieldOptions) => void) => ReactNode;
@@ -16,6 +17,12 @@ const OPTIONS_REGISTRY: Partial<Record<FieldType, OptionsRenderer>> = {
         <DateOptionsFields
             value={field.options as DateOptions}
             onChange={onChange as (o: DateOptions) => void}
+        />
+    ),
+    LIST: (field, onChange) => (
+        <ListOptionsFields
+            value={field.options as ListOptions}
+            onChange={onChange as (o: ListOptions) => void}
         />
     ),
 };

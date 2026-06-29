@@ -34,6 +34,7 @@ function Home() {
     const [isLoading, setIsLoading] = useState(false);
     const [isDownloading, setIsDownloading] = useState(false);
     const [errors, setErrors] = useState<string[]>([]);
+    const [isWakingUp, setIsWakingUp] = useState(false);
 
     useEffect(() => {
         localStorage.setItem(STORAGE_KEY_COUNT, String(count));
@@ -96,11 +97,14 @@ function Home() {
             return;
         }
         setLoading?.(true);
+        const wakeTimer = setTimeout(() => setIsWakingUp(true), 3000);
         try {
             await action();
         } catch (error) {
             setErrors(await extractErrors(error));
         } finally {
+            clearTimeout(wakeTimer);
+            setIsWakingUp(false);
             setLoading?.(false);
         }
     };
@@ -157,6 +161,13 @@ function Home() {
                     {isDownloading ? "Downloading…" : "↓ CSV"}
                 </button>
             </div>
+
+            {isWakingUp && (
+                <div className="info-notice">
+                    Waking up the server… The backend sleeps when idle (free hosting), so the first
+                    request can take up to a minute. Following requests are fast.
+                </div>
+            )}
 
             {errors.length > 0 && (
                 <ul className="error-list">

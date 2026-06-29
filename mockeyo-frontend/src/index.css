@@ -520,11 +520,21 @@ select:focus {
 ========================= */
 
 .number-options-inline,
-.date-options-inline {
+.date-options-inline,
+.list-options-inline {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: flex-end;
+}
+
+.option-group-wide {
+  flex: 1;
+  min-width: 280px;
+}
+
+.list-options-inline .option-group-wide input[type="text"] {
+  width: 100%;
 }
 
 .option-group {
@@ -580,6 +590,16 @@ select:focus {
 
 .input-invalid {
   border-color: #ef4444 !important;
+}
+
+.info-notice {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #1e3a5f;
+  background: #0a1422;
+  color: #93c5fd;
+  font-size: 13px;
 }
 
 .error-list {
